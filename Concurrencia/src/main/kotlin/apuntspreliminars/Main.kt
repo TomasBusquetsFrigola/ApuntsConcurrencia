@@ -1,4 +1,4 @@
-package es.cicero.tomas
+package es.cicero.tomas.apuntspreliminars
 
 import es.cicero.tomas.common.Etiqueta
 import es.cicero.tomas.common.log

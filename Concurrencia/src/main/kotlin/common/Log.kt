@@ -20,6 +20,6 @@ fun log (
     etiqueta: Etiqueta = Etiqueta.SENSE_ETIQUETA
 ) {
     val ms = System.currentTimeMillis() - inici
-    val columnaEtiqueta = "[etiqueta]".padEnd(ampladaEtiqueta)
+    val columnaEtiqueta = "[$etiqueta]".padEnd(ampladaEtiqueta)
     println("[${ms.toString().padStart(6)} ms] $columnaEtiqueta [${Thread.currentThread().name}] $missatge")
 }
