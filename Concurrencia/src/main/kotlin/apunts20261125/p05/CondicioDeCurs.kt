@@ -6,20 +6,25 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import java.util.concurrent.atomic.AtomicInteger
 
-var comptador = 0
+var comptadorInsegur = 0
+var comptadorSegur = AtomicInteger(0)
 
 fun main(): Unit = runBlocking {
     (1..5).forEach {
+        comptadorSegur.set(0)
         val corrutines = (1..10_000).map {
             launch (Dispatchers.Default) {
                 for (i in 1..10_000) {
-                    comptador++
+                    comptadorSegur.incrementAndGet()
+                    comptadorInsegur++
                 }
             }
         }
         corrutines.joinAll()
-        log("Acabat $comptador", Etiqueta.FEINA)
-        comptador = 0
+        log("Acabat $comptadorInsegur", Etiqueta.FEINA)
+        log("Acabat $comptadorSegur", Etiqueta.FEINA)
+        comptadorInsegur = 0
     }
 }
